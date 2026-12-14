@@ -1,0 +1,16 @@
+review,actual,predicted
+Excellent fresh product and quick delivery,Positive,Positive
+Very happy with the quality,Positive,Positive
+Amazing packaging and great service,Positive,Positive
+I love the fresh milk,Positive,Positive
+Great product and fast delivery,Positive,Positive
+The milk was spoiled and horrible,Negative,Negative
+Terrible delivery and poor service,Negative,Positive
+Received a damaged product,Negative,Negative
+Very bad packaging,Negative,Negative
+Worst customer support,Negative,Negative
+The service was average,Neutral,Neutral
+Normal delivery experience,Neutral,Neutral
+The order was okay,Neutral,Neutral
+It was a standard purchase,Neutral,Neutral
+Nothing special about the product,Neutral,Neutral

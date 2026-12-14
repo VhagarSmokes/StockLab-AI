@@ -1,0 +1,61 @@
+review,sentiment,clean_review
+Excellent product quality,Positive,excellent product quality
+Very fresh milk,Positive,very fresh milk
+Amazing customer service,Positive,amazing customer service
+Fast delivery and great packaging,Positive,fast delivery and great packaging
+Really happy with my purchase,Positive,really happy with my purchase
+Wonderful shopping experience,Positive,wonderful shopping experience
+Highly recommended product,Positive,highly recommended product
+Great value for money,Positive,great value for money
+Perfect quality and taste,Positive,perfect quality and taste
+Delivery was quick and efficient,Positive,delivery was quick and efficient
+The product was delicious,Positive,the product was delicious
+I love this product,Positive,i love this product
+Very satisfied with the service,Positive,very satisfied with the service
+Fresh and affordable milk,Positive,fresh and affordable milk
+Outstanding customer support,Positive,outstanding customer support
+Good quality product,Positive,good quality product
+Best shopping experience,Positive,best shopping experience
+Everything was excellent,Positive,everything was excellent
+Very reliable delivery,Positive,very reliable delivery
+Packaging was perfect,Positive,packaging was perfect
+Terrible product quality,Negative,terrible product quality
+Milk was spoiled,Negative,milk was spoiled
+Very bad customer service,Negative,very bad customer service
+Delivery was extremely late,Negative,delivery was extremely late
+Worst shopping experience,Negative,worst shopping experience
+Completely disappointed,Negative,completely disappointed
+Product was damaged,Negative,product was damaged
+Poor packaging and bad quality,Negative,poor packaging and bad quality
+I hate this product,Negative,i hate this product
+Waste of money,Negative,waste of money
+Very unhappy with my purchase,Negative,very unhappy with my purchase
+Milk tasted horrible,Negative,milk tasted horrible
+Received an expired product,Negative,received an expired product
+Customer support was useless,Negative,customer support was useless
+Delivery never arrived,Negative,delivery never arrived
+Broken packaging,Negative,broken packaging
+Very frustrating experience,Negative,very frustrating experience
+Not satisfied with the service,Negative,not satisfied with the service
+Product was not fresh,Negative,product was not fresh
+Awful quality,Negative,awful quality
+Product was okay,Neutral,product was okay
+Average shopping experience,Neutral,average shopping experience
+Nothing special,Neutral,nothing special
+The product was delivered,Neutral,the product was delivered
+It was acceptable,Neutral,it was acceptable
+Normal quality,Neutral,normal quality
+Delivery was standard,Neutral,delivery was standard
+Neither good nor bad,Neutral,neither good nor bad
+Product was as expected,Neutral,product was as expected
+Regular shopping experience,Neutral,regular shopping experience
+Quality was average,Neutral,quality was average
+It was fine,Neutral,it was fine
+Received my order today,Neutral,received my order today
+Packaging was ordinary,Neutral,packaging was ordinary
+Nothing unusual,Neutral,nothing unusual
+The milk was okay,Neutral,the milk was okay
+Standard service,Neutral,standard service
+Average product,Neutral,average product
+No particular opinion,Neutral,no particular opinion
+It was a normal purchase,Neutral,it was a normal purchase

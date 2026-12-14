@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements-api.txt
+!stocklab_api.py
+!data/
+!data/processed_sales.csv
+!src/
+!src/train_model.py
+!src/classification.py
+!src/nlp.py

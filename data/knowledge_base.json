@@ -1,0 +1,23 @@
+[
+    "StockLab contains simulated retail data from 12 stores across 4 cities over 180 days. Total demand is 132,349 units. Total shortage is 8,859 units. Total excess inventory is 14,805 units. Stockout rate is 38.80%.",
+    "City: Chennai. Total demand: 37,900 units. Total shortage: 2,440 units. Stockout rate: 39.26%.",
+    "City: Delhi. Total demand: 30,725 units. Total shortage: 2,141 units. Stockout rate: 38.33%.",
+    "City: Jaipur. Total demand: 27,611 units. Total shortage: 2,061 units. Stockout rate: 40.74%.",
+    "City: Pune. Total demand: 36,113 units. Total shortage: 2,217 units. Stockout rate: 36.85%.",
+    "City demand ranking from highest to lowest: Chennai: 37,900 units, Pune: 36,113 units, Delhi: 30,725 units, Jaipur: 27,611 units",
+    "Store 1 is located in Delhi. Average daily demand is 36.36 units. Average daily stock is 37.57 units. Stockout rate is 40.56%.",
+    "Store 2 is located in Delhi. Average daily demand is 53.43 units. Average daily stock is 57.32 units. Stockout rate is 34.44%.",
+    "Store 3 is located in Delhi. Average daily demand is 80.91 units. Average daily stock is 83.83 units. Stockout rate is 40.00%.",
+    "Store 4 is located in Pune. Average daily demand is 45.37 units. Average daily stock is 47.54 units. Stockout rate is 39.44%.",
+    "Store 5 is located in Pune. Average daily demand is 71.87 units. Average daily stock is 75.22 units. Stockout rate is 35.56%.",
+    "Store 6 is located in Pune. Average daily demand is 83.39 units. Average daily stock is 89.19 units. Stockout rate is 35.56%.",
+    "Store 7 is located in Jaipur. Average daily demand is 33.14 units. Average daily stock is 33.86 units. Stockout rate is 47.22%.",
+    "Store 8 is located in Jaipur. Average daily demand is 52.32 units. Average daily stock is 54.14 units. Stockout rate is 38.89%.",
+    "Store 9 is located in Jaipur. Average daily demand is 67.93 units. Average daily stock is 70.78 units. Stockout rate is 36.11%.",
+    "Store 10 is located in Chennai. Average daily demand is 41.58 units. Average daily stock is 43.51 units. Stockout rate is 40.00%.",
+    "Store 11 is located in Chennai. Average daily demand is 76.53 units. Average daily stock is 79.22 units. Stockout rate is 42.22%.",
+    "Store 12 is located in Chennai. Average daily demand is 92.44 units. Average daily stock is 96.13 units. Stockout rate is 35.56%.",
+    "Average promotional demand is 70.69 units. Average normal demand is 57.62 units. Promotional demand is 22.69% higher in this simulated dataset.",
+    "The selected demand forecasting model achieved a test MAE of 6.672 units. The weekly baseline MAE was 10.733. Forecast error reduction was 37.84%.",
+    "K-Means identified 2 store clusters. Isolation Forest detected 8 potential anomalies in the test period."
+]
