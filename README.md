@@ -1,4 +1,6 @@
-# StockLab AI - https://stocklab-ai.streamlit.app/
+[Live Dashboard on Vercel](https://stocklab-ai-seven.vercel.app)
+
+# StockLab AI - https://stocklab-ai-seven.vercel.app/
 
 Retail demand forecasting, inventory risk analytics and a local AI business assistant built with simulated daily milk demand. This is an educational capstone developed with AI-assisted coding.
 
