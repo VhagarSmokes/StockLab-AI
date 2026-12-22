@@ -1,0 +1,957 @@
+{
+  "documents": 21,
+  "query_count": 17,
+  "k": 3,
+  "init_ms": 2838.4998409999866,
+  "protocol": "Unfiltered ranking, one relevant excerpt per query, warm index, serial CPU. Each variant computes both signals. No independent test population.",
+  "lexical": {
+    "hit_rate": 0.9411764705882353,
+    "precision": 0.3137254901960784,
+    "recall": 0.9411764705882353,
+    "mrr": 0.9117647058823529,
+    "ndcg": 0.9194664560924387,
+    "p95_ms": 2.761993200022061,
+    "cases": [
+      {
+        "query": "What is the simulated total shortage?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K02",
+          "K03"
+        ],
+        "rank": 1,
+        "ms": 3.3707059999983358
+      },
+      {
+        "query": "Overall stockout rate across all 12 stores?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K18",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 1.9387739999956466
+      },
+      {
+        "query": "How much demand was there in Jaipur?",
+        "expected": "K04",
+        "ids": [
+          "K04",
+          "K13",
+          "K14"
+        ],
+        "rank": 1,
+        "ms": 1.7742439999892667
+      },
+      {
+        "query": "Pune city shortage",
+        "expected": "K05",
+        "ids": [
+          "K05",
+          "K02",
+          "K03"
+        ],
+        "rank": 1,
+        "ms": 1.405219999981
+      },
+      {
+        "query": "Which city has the most demand?",
+        "expected": "K06",
+        "ids": [
+          "K02",
+          "K03",
+          "K04"
+        ],
+        "rank": 0,
+        "ms": 1.6894920000254388
+      },
+      {
+        "query": "Which cities lead the demand ranking?",
+        "expected": "K06",
+        "ids": [
+          "K06",
+          "K01",
+          "K19"
+        ],
+        "rank": 1,
+        "ms": 1.5975559999787947
+      },
+      {
+        "query": "Delhi total stockout rate",
+        "expected": "K03",
+        "ids": [
+          "K03",
+          "K02",
+          "K04"
+        ],
+        "rank": 1,
+        "ms": 1.602730000001884
+      },
+      {
+        "query": "Total units requested in Chennai",
+        "expected": "K02",
+        "ids": [
+          "K02",
+          "K03",
+          "K04"
+        ],
+        "rank": 1,
+        "ms": 1.9423980000397023
+      },
+      {
+        "query": "Where is store 7 located?",
+        "expected": "K13",
+        "ids": [
+          "K13",
+          "K07",
+          "K08"
+        ],
+        "rank": 1,
+        "ms": 1.7119039999897723
+      },
+      {
+        "query": "Average stock at store 11",
+        "expected": "K17",
+        "ids": [
+          "K15",
+          "K17",
+          "K07"
+        ],
+        "rank": 2,
+        "ms": 2.073040999960085
+      },
+      {
+        "query": "Average daily demand for store 1",
+        "expected": "K07",
+        "ids": [
+          "K07",
+          "K08",
+          "K09"
+        ],
+        "rank": 1,
+        "ms": 1.6594820000364052
+      },
+      {
+        "query": "Demand on promotion days vs normal days",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K01",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 2.3853579999695285
+      },
+      {
+        "query": "Are promotional sales higher?",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K01",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 1.6021359999740525
+      },
+      {
+        "query": "How accurate was the demand forecasting model?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K19",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 1.7946760000313589
+      },
+      {
+        "query": "What is the weekly baseline MAE?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K01",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 2.609815000027993
+      },
+      {
+        "query": "What did the Isolation Forest detect?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K01",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 2.2252779999689665
+      },
+      {
+        "query": "How many store clusters were identified?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K07",
+          "K08"
+        ],
+        "rank": 1,
+        "ms": 1.8000470000174573
+      }
+    ]
+  },
+  "dense": {
+    "hit_rate": 1.0,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "mrr": 0.9705882352941176,
+    "ndcg": 0.9782899855042034,
+    "p95_ms": 2.2400063999839404,
+    "cases": [
+      {
+        "query": "What is the simulated total shortage?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K03",
+          "K05"
+        ],
+        "rank": 1,
+        "ms": 2.158198000017819
+      },
+      {
+        "query": "Overall stockout rate across all 12 stores?",
+        "expected": "K01",
+        "ids": [
+          "K18",
+          "K01",
+          "K17"
+        ],
+        "rank": 2,
+        "ms": 1.8366099999980179
+      },
+      {
+        "query": "How much demand was there in Jaipur?",
+        "expected": "K04",
+        "ids": [
+          "K04",
+          "K15",
+          "K13"
+        ],
+        "rank": 1,
+        "ms": 1.7642810000211284
+      },
+      {
+        "query": "Pune city shortage",
+        "expected": "K05",
+        "ids": [
+          "K05",
+          "K06",
+          "K04"
+        ],
+        "rank": 1,
+        "ms": 1.3443220000226574
+      },
+      {
+        "query": "Which city has the most demand?",
+        "expected": "K06",
+        "ids": [
+          "K06",
+          "K03",
+          "K05"
+        ],
+        "rank": 1,
+        "ms": 1.7444239999804267
+      },
+      {
+        "query": "Which cities lead the demand ranking?",
+        "expected": "K06",
+        "ids": [
+          "K06",
+          "K03",
+          "K05"
+        ],
+        "rank": 1,
+        "ms": 1.8251739999755046
+      },
+      {
+        "query": "Delhi total stockout rate",
+        "expected": "K03",
+        "ids": [
+          "K03",
+          "K09",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.7421819999867694
+      },
+      {
+        "query": "Total units requested in Chennai",
+        "expected": "K02",
+        "ids": [
+          "K02",
+          "K06",
+          "K17"
+        ],
+        "rank": 1,
+        "ms": 1.738778000003549
+      },
+      {
+        "query": "Where is store 7 located?",
+        "expected": "K13",
+        "ids": [
+          "K13",
+          "K11",
+          "K14"
+        ],
+        "rank": 1,
+        "ms": 1.5940490000048158
+      },
+      {
+        "query": "Average stock at store 11",
+        "expected": "K17",
+        "ids": [
+          "K17",
+          "K18",
+          "K16"
+        ],
+        "rank": 1,
+        "ms": 2.002059000005829
+      },
+      {
+        "query": "Average daily demand for store 1",
+        "expected": "K07",
+        "ids": [
+          "K07",
+          "K08",
+          "K18"
+        ],
+        "rank": 1,
+        "ms": 1.9609159999731673
+      },
+      {
+        "query": "Demand on promotion days vs normal days",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K08",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.775367999982791
+      },
+      {
+        "query": "Are promotional sales higher?",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K12",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.4438480000080745
+      },
+      {
+        "query": "How accurate was the demand forecasting model?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K19",
+          "K14"
+        ],
+        "rank": 1,
+        "ms": 2.1579460000111794
+      },
+      {
+        "query": "What is the weekly baseline MAE?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K06",
+          "K12"
+        ],
+        "rank": 1,
+        "ms": 2.3584360000086235
+      },
+      {
+        "query": "What did the Isolation Forest detect?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K13",
+          "K20"
+        ],
+        "rank": 1,
+        "ms": 2.2103989999777696
+      },
+      {
+        "query": "How many store clusters were identified?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K07",
+          "K01"
+        ],
+        "rank": 1,
+        "ms": 1.6808610000111912
+      }
+    ]
+  },
+  "hybrid": {
+    "hit_rate": 1.0,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "mrr": 0.9607843137254901,
+    "ndcg": 0.9705882352941176,
+    "p95_ms": 2.2520142000303167,
+    "cases": [
+      {
+        "query": "What is the simulated total shortage?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K03",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 2.06720200003474
+      },
+      {
+        "query": "Overall stockout rate across all 12 stores?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K18",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.8139769999834243
+      },
+      {
+        "query": "How much demand was there in Jaipur?",
+        "expected": "K04",
+        "ids": [
+          "K04",
+          "K13",
+          "K15"
+        ],
+        "rank": 1,
+        "ms": 2.0203099999775986
+      },
+      {
+        "query": "Pune city shortage",
+        "expected": "K05",
+        "ids": [
+          "K05",
+          "K06",
+          "K04"
+        ],
+        "rank": 1,
+        "ms": 1.4702260000376555
+      },
+      {
+        "query": "Which city has the most demand?",
+        "expected": "K06",
+        "ids": [
+          "K03",
+          "K02",
+          "K06"
+        ],
+        "rank": 3,
+        "ms": 1.7666179999764609
+      },
+      {
+        "query": "Which cities lead the demand ranking?",
+        "expected": "K06",
+        "ids": [
+          "K06",
+          "K03",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 2.128894999998465
+      },
+      {
+        "query": "Delhi total stockout rate",
+        "expected": "K03",
+        "ids": [
+          "K03",
+          "K02",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.8315830000119604
+      },
+      {
+        "query": "Total units requested in Chennai",
+        "expected": "K02",
+        "ids": [
+          "K02",
+          "K03",
+          "K17"
+        ],
+        "rank": 1,
+        "ms": 1.7373560000351063
+      },
+      {
+        "query": "Where is store 7 located?",
+        "expected": "K13",
+        "ids": [
+          "K13",
+          "K07",
+          "K11"
+        ],
+        "rank": 1,
+        "ms": 1.681024999982128
+      },
+      {
+        "query": "Average stock at store 11",
+        "expected": "K17",
+        "ids": [
+          "K17",
+          "K07",
+          "K15"
+        ],
+        "rank": 1,
+        "ms": 1.8729259999759051
+      },
+      {
+        "query": "Average daily demand for store 1",
+        "expected": "K07",
+        "ids": [
+          "K07",
+          "K08",
+          "K09"
+        ],
+        "rank": 1,
+        "ms": 1.7966959999853316
+      },
+      {
+        "query": "Demand on promotion days vs normal days",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K08",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 2.214408000043022
+      },
+      {
+        "query": "Are promotional sales higher?",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K12",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.9836589999613352
+      },
+      {
+        "query": "How accurate was the demand forecasting model?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K19",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 2.402438999979495
+      },
+      {
+        "query": "What is the weekly baseline MAE?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K06",
+          "K12"
+        ],
+        "rank": 1,
+        "ms": 2.084837999973388
+      },
+      {
+        "query": "What did the Isolation Forest detect?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K13",
+          "K20"
+        ],
+        "rank": 1,
+        "ms": 2.038910000010219
+      },
+      {
+        "query": "How many store clusters were identified?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K07",
+          "K09"
+        ],
+        "rank": 1,
+        "ms": 1.6932080000060523
+      }
+    ]
+  },
+  "reranked": {
+    "hit_rate": 1.0,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "p95_ms": 2.469025999994301,
+    "cases": [
+      {
+        "query": "What is the simulated total shortage?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K03",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 1.9305609999946682
+      },
+      {
+        "query": "Overall stockout rate across all 12 stores?",
+        "expected": "K01",
+        "ids": [
+          "K01",
+          "K18",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.8218030000412
+      },
+      {
+        "query": "How much demand was there in Jaipur?",
+        "expected": "K04",
+        "ids": [
+          "K04",
+          "K15",
+          "K13"
+        ],
+        "rank": 1,
+        "ms": 2.0915839999702257
+      },
+      {
+        "query": "Pune city shortage",
+        "expected": "K05",
+        "ids": [
+          "K05",
+          "K06",
+          "K04"
+        ],
+        "rank": 1,
+        "ms": 1.5602799999783201
+      },
+      {
+        "query": "Which city has the most demand?",
+        "expected": "K06",
+        "ids": [
+          "K06",
+          "K03",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 1.7357950000018718
+      },
+      {
+        "query": "Which cities lead the demand ranking?",
+        "expected": "K06",
+        "ids": [
+          "K06",
+          "K03",
+          "K02"
+        ],
+        "rank": 1,
+        "ms": 1.7137059999754456
+      },
+      {
+        "query": "Delhi total stockout rate",
+        "expected": "K03",
+        "ids": [
+          "K03",
+          "K09",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.6231540000148925
+      },
+      {
+        "query": "Total units requested in Chennai",
+        "expected": "K02",
+        "ids": [
+          "K02",
+          "K06",
+          "K03"
+        ],
+        "rank": 1,
+        "ms": 1.596798999969451
+      },
+      {
+        "query": "Where is store 7 located?",
+        "expected": "K13",
+        "ids": [
+          "K13",
+          "K07",
+          "K11"
+        ],
+        "rank": 1,
+        "ms": 1.5895860000227913
+      },
+      {
+        "query": "Average stock at store 11",
+        "expected": "K17",
+        "ids": [
+          "K17",
+          "K15",
+          "K18"
+        ],
+        "rank": 1,
+        "ms": 1.6424849999907565
+      },
+      {
+        "query": "Average daily demand for store 1",
+        "expected": "K07",
+        "ids": [
+          "K07",
+          "K08",
+          "K10"
+        ],
+        "rank": 1,
+        "ms": 1.644573999953991
+      },
+      {
+        "query": "Demand on promotion days vs normal days",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K08",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.9239460000335384
+      },
+      {
+        "query": "Are promotional sales higher?",
+        "expected": "K19",
+        "ids": [
+          "K19",
+          "K17",
+          "K18"
+        ],
+        "rank": 1,
+        "ms": 1.5924550000363524
+      },
+      {
+        "query": "How accurate was the demand forecasting model?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K19",
+          "K07"
+        ],
+        "rank": 1,
+        "ms": 1.85383599995248
+      },
+      {
+        "query": "What is the weekly baseline MAE?",
+        "expected": "K20",
+        "ids": [
+          "K20",
+          "K06",
+          "K12"
+        ],
+        "rank": 1,
+        "ms": 2.4254429999928107
+      },
+      {
+        "query": "What did the Isolation Forest detect?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K13",
+          "K20"
+        ],
+        "rank": 1,
+        "ms": 2.643358000000262
+      },
+      {
+        "query": "How many store clusters were identified?",
+        "expected": "K21",
+        "ids": [
+          "K21",
+          "K07",
+          "K09"
+        ],
+        "rank": 1,
+        "ms": 1.7313500000000204
+      }
+    ]
+  },
+  "top_source_correct": 17,
+  "answers": {
+    "scope": "Exact fact presence, quote containment and expected source only. These proxies do not certify semantic faithfulness.",
+    "cases": [
+      {
+        "query": "What is the simulated total shortage?",
+        "fact": "8,859",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "StockLab contains simulated retail data from 12 stores across 4 cities over 180 days. [K01, p. 1] Total demand is 132,349 units. [K01, p. 1] Total shortage is 8,859 units. [K01, p. 1] Total excess inventory is 14,805 units. [K01, p. 1] Stockout rate is 38.80%. [K01, p. 1]"
+      },
+      {
+        "query": "Overall stockout rate across all 12 stores?",
+        "fact": "38.80%",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "StockLab contains simulated retail data from 12 stores across 4 cities over 180 days. [K01, p. 1] Total demand is 132,349 units. [K01, p. 1] Total shortage is 8,859 units. [K01, p. 1] Total excess inventory is 14,805 units. [K01, p. 1] Stockout rate is 38.80%. [K01, p. 1]"
+      },
+      {
+        "query": "How much demand was there in Jaipur?",
+        "fact": "27,611",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "City: Jaipur. [K04, p. 1] Total demand: 27,611 units. [K04, p. 1] Total shortage: 2,061 units. [K04, p. 1] Stockout rate: 40.74%. [K04, p. 1]"
+      },
+      {
+        "query": "Pune city shortage",
+        "fact": "2,217",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "City: Pune. [K05, p. 1] Total demand: 36,113 units. [K05, p. 1] Total shortage: 2,217 units. [K05, p. 1] Stockout rate: 36.85%. [K05, p. 1]"
+      },
+      {
+        "query": "Which city has the most demand?",
+        "fact": "Chennai: 37,900",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "City demand ranking from highest to lowest: Chennai: 37,900 units, Pune: 36,113 units, Delhi: 30,725 units, Jaipur: 27,611 units [K06, p. 1]"
+      },
+      {
+        "query": "Which cities lead the demand ranking?",
+        "fact": "Pune: 36,113",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "City demand ranking from highest to lowest: Chennai: 37,900 units, Pune: 36,113 units, Delhi: 30,725 units, Jaipur: 27,611 units [K06, p. 1]"
+      },
+      {
+        "query": "Delhi total stockout rate",
+        "fact": "38.33%",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "City: Delhi. [K03, p. 1] Total demand: 30,725 units. [K03, p. 1] Total shortage: 2,141 units. [K03, p. 1] Stockout rate: 38.33%. [K03, p. 1]"
+      },
+      {
+        "query": "Total units requested in Chennai",
+        "fact": "37,900",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "City: Chennai. [K02, p. 1] Total demand: 37,900 units. [K02, p. 1] Total shortage: 2,440 units. [K02, p. 1] Stockout rate: 39.26%. [K02, p. 1]"
+      },
+      {
+        "query": "Where is store 7 located?",
+        "fact": "Jaipur",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "Store 7 is located in Jaipur. [K13, p. 1] Average daily demand is 33.14 units. [K13, p. 1] Average daily stock is 33.86 units. [K13, p. 1] Stockout rate is 47.22%. [K13, p. 1]"
+      },
+      {
+        "query": "Average stock at store 11",
+        "fact": "79.22",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "Store 11 is located in Chennai. [K17, p. 1] Average daily demand is 76.53 units. [K17, p. 1] Average daily stock is 79.22 units. [K17, p. 1] Stockout rate is 42.22%. [K17, p. 1]"
+      },
+      {
+        "query": "Average daily demand for store 1",
+        "fact": "36.36",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "Store 1 is located in Delhi. [K07, p. 1] Average daily demand is 36.36 units. [K07, p. 1] Average daily stock is 37.57 units. [K07, p. 1] Stockout rate is 40.56%. [K07, p. 1]"
+      },
+      {
+        "query": "Demand on promotion days vs normal days",
+        "fact": "57.62",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "Average promotional demand is 70.69 units. [K19, p. 1] Average normal demand is 57.62 units. [K19, p. 1] Promotional demand is 22.69% higher in this simulated dataset. [K19, p. 1]"
+      },
+      {
+        "query": "Are promotional sales higher?",
+        "fact": "22.69%",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "Average promotional demand is 70.69 units. [K19, p. 1] Average normal demand is 57.62 units. [K19, p. 1] Promotional demand is 22.69% higher in this simulated dataset. [K19, p. 1]"
+      },
+      {
+        "query": "How accurate was the demand forecasting model?",
+        "fact": "6.672",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "The selected demand forecasting model achieved a test MAE of 6.672 units. [K20, p. 1] The weekly baseline MAE was 10.733. [K20, p. 1] Forecast error reduction was 37.84%. [K20, p. 1]"
+      },
+      {
+        "query": "What is the weekly baseline MAE?",
+        "fact": "10.733",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "The selected demand forecasting model achieved a test MAE of 6.672 units. [K20, p. 1] The weekly baseline MAE was 10.733. [K20, p. 1] Forecast error reduction was 37.84%. [K20, p. 1]"
+      },
+      {
+        "query": "What did the Isolation Forest detect?",
+        "fact": "8 potential anomalies",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "K-Means identified 2 store clusters. [K21, p. 1] Isolation Forest detected 8 potential anomalies in the test period. [K21, p. 1]"
+      },
+      {
+        "query": "How many store clusters were identified?",
+        "fact": "2 store clusters",
+        "fact_match": true,
+        "citation": true,
+        "verbatim_support": true,
+        "answer": "K-Means identified 2 store clusters. [K21, p. 1] Isolation Forest detected 8 potential anomalies in the test period. [K21, p. 1]"
+      }
+    ],
+    "fact_match": 17,
+    "citation": 17,
+    "verbatim_support": 17
+  },
+  "abstained": {
+    "Who is the CEO?": true,
+    "What is the weather tomorrow?": true,
+    "What is the capital of France?": true,
+    "What is the total revenue?": true,
+    "How many suppliers are there?": true,
+    "What is the melting point of copper?": true
+  },
+  "routing": {
+    "Forecast demand tomorrow at store 3": true,
+    "Reorder point for store 5": true,
+    "Stockout risk tomorrow for store 1": true,
+    "Safety stock at store 4": true,
+    "Average demand in Pune": true,
+    "Forecast demand tomorrow": true,
+    "Demand in store 99": true
+  }
+}

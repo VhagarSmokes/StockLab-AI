@@ -1,0 +1,109 @@
+{
+  "protocol": "17 queries from evaluate.py. One synthetic long report, original entry must fit intact. First run includes model initialization. Adjacent semantic cutoff .52. No test of real PDFs.",
+  "results": {
+    "fixed": {
+      "parts": 5,
+      "total_words": 428,
+      "build_ms": 468.96,
+      "whole_excerpt_first": 11,
+      "whole_excerpt_top3": 13,
+      "ranks": [
+        1,
+        1,
+        3,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "overlap": {
+      "parts": 6,
+      "total_words": 503,
+      "build_ms": 170.39,
+      "whole_excerpt_first": 11,
+      "whole_excerpt_top3": 16,
+      "ranks": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    "recursive": {
+      "parts": 8,
+      "total_words": 428,
+      "build_ms": 107.64,
+      "whole_excerpt_first": 17,
+      "whole_excerpt_top3": 17,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "semantic": {
+      "parts": 8,
+      "total_words": 428,
+      "build_ms": 331.37,
+      "whole_excerpt_first": 16,
+      "whole_excerpt_top3": 17,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

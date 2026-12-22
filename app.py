@@ -1,461 +1,460 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.express as px
-import joblib
+"""StockLab web service. Run with python -m uvicorn app:app --reload."""
 
+import os, secrets
+from operations import router
+import csv
+import hashlib
+import io
+import json
+import logging
+import re
+import time
+from contextlib import asynccontextmanager
+from functools import lru_cache
 from pathlib import Path
+from typing import Annotated, Literal
 
-# Page configuration
-st.set_page_config(
-    page_title="StockLab AI",
-    page_icon="📊",
-    layout="wide"
-)
+import numpy as np
+import pandas as pd
+from fastapi import Body, FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
-BASE_DIR = Path(__file__).resolve().parent
+from bundle import BUNDLE_ID, verified
+from retail import COLUMNS, clean, inventory, compare_stores, replay
+from workflow import build
 
-DATA = BASE_DIR / "data"
-MODELS = BASE_DIR / "models"
-REPORTS = BASE_DIR / "reports"
+ROOT = Path(__file__).resolve().parent
+log = logging.getLogger("uvicorn.error")
 
-# Load datasets
-df = pd.read_csv(DATA / "processed_sales.csv")
 
-predictions = pd.read_csv(
-    DATA / "predictions.csv"
-)
+def ready():
+    try:
+        return verified(ROOT)
+    except Exception as exc:
+        log.error("Bundle validation failed (%s)", type(exc).__name__)
+        raise HTTPException(
+            503, "Dataset or model bundle unavailable. Restore the verified release."
+        ) from exc
 
-clusters = pd.read_csv(
-    DATA / "store_clusters.csv"
-)
 
-anomalies = pd.read_csv(
-    DATA / "anomaly_predictions.csv"
-)
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        ready()
+    except HTTPException:
+        pass
+    yield
 
-comparison = pd.read_csv(
-    REPORTS / "model_comparison.csv"
-)
 
-# Load trained model
-model = joblib.load(
-    MODELS / "demand_model.pkl"
-)
+app = FastAPI(title="StockLab", version="2.0.0", lifespan=lifespan)
 
-features = joblib.load(
-    MODELS / "features.pkl"
-)
 
-# Sidebar
-st.sidebar.title("📊 StockLab AI")
+app.include_router(router)
 
-st.sidebar.caption(
-    "Retail Intelligence Platform"
-)
 
-page = st.sidebar.radio(
-    "Navigation",
-    [
-        "Executive Dashboard",
-        "Demand Forecasting",
-        "ML Performance",
-        "Store Segmentation",
-        "Anomaly Detection"
-    ]
-)
-
-st.sidebar.divider()
-
-st.sidebar.success("Data loaded")
-
-st.sidebar.caption(
-    "Synthetic retail dataset"
-)
-
-# Executive Dashboard
-if page == "Executive Dashboard":
-
-    st.title("Retail Intelligence Dashboard")
-
-    st.caption(
-        "Monitor demand, inventory and operational performance"
-    )
-
-    cities = st.multiselect(
-        "Select Cities",
-        sorted(df["city"].unique()),
-        default=sorted(df["city"].unique())
-    )
-
-    filtered = df[df["city"].isin(cities)]
-
-    if filtered.empty:
-        st.warning("Select at least one city.")
-        st.stop()
-
-    c1, c2, c3, c4 = st.columns(4)
-
-    c1.metric(
-        "Total Demand",
-        f"{filtered['demand'].sum():,}"
-    )
-
-    c2.metric(
-        "Total Shortage",
-        f"{filtered['shortage'].sum():,}"
-    )
-
-    c3.metric(
-        "Excess Inventory",
-        f"{filtered['excess_stock'].sum():,}"
-    )
-
-    c4.metric(
-        "Stockout Rate",
-        f"{filtered['stockout'].mean()*100:.2f}%"
-    )
-
-    st.divider()
-
-    daily = filtered.groupby("day")[
-        ["demand", "stock"]
-    ].sum().reset_index()
-
-    fig = px.line(
-        daily,
-        x="day",
-        y=["demand", "stock"],
-        title="Demand vs Available Inventory",
-        color_discrete_sequence=[
-            "#6366f1",
-            "#10b981"
-        ]
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    left, right = st.columns(2)
-
-    with left:
-
-        city_data = filtered.groupby(
-            "city"
-        )["demand"].sum().reset_index()
-
-        fig = px.bar(
-            city_data,
-            x="city",
-            y="demand",
-            color="city",
-            title="City-wise Demand"
+@app.middleware("http")
+async def checks(request: Request, call_next):
+    start = time.perf_counter()
+    if request.url.hostname not in {"localhost", "127.0.0.1", "::1", "testserver"}:
+        return JSONResponse({"detail": "Local hosts only."}, 403)
+    key = os.getenv("STOCKLAB_API_KEY", "")
+    if (
+        key
+        and request.url.path.startswith("/api/")
+        and request.url.path not in ("/api/live", "/api/health")
+        and not secrets.compare_digest(
+            request.headers.get("x-api-key", "").encode(), key.encode()
         )
-
-        st.plotly_chart(
-            fig,
-            use_container_width=True
-        )
-
-    with right:
-
-        fig = px.box(
-            filtered,
-            x="promo",
-            y="demand",
-            color="promo",
-            title="Promotion Impact"
-        )
-
-        st.plotly_chart(
-            fig,
-            use_container_width=True
-        )
-
-    st.download_button(
-        "Download filtered dataset",
-        filtered.to_csv(index=False),
-        "stocklab_data.csv",
-        "text/csv"
-    )
-
-# Demand Forecasting
-elif page == "Demand Forecasting":
-
-    st.title("AI Demand Forecasting")
-
-    st.write(
-        "Predict next-day demand using the trained model."
-    )
-
-    store = st.selectbox(
-        "Select Store",
-        sorted(df["store"].unique())
-    )
-
-    history = df[
-        df["store"] == store
-    ].sort_values("day")
-
-    base = history["base"].iloc[0]
-
-    next_day = int(history["day"].max()) + 1
-
-    weekend = int(next_day % 7 >= 5)
-
-    promo = st.toggle(
-        "Promotion planned?"
-    )
-
-    stock = st.number_input(
-        "Planned inventory",
-        min_value=0,
-        value=60
-    )
-
-    st.write("Forecast day:", next_day)
-
-    st.write(
-        "Weekend:",
-        "Yes" if weekend else "No"
-    )
-
-    if st.button(
-        "Predict Demand",
-        type="primary"
     ):
-
-        inputs = pd.DataFrame([{
-            "promo": int(promo),
-            "weekend": weekend,
-            "base": base,
-            "lag_1": history["demand"].iloc[-1],
-            "lag_7": history["demand"].iloc[-7],
-            "rolling_mean_7":
-                history["demand"].tail(7).mean()
-        }])
-
-        prediction = model.predict(
-            inputs[features]
-        )[0]
-
-        predicted = max(
-            0, round(float(prediction))
+        return JSONResponse({"detail": "Operator key required."}, 401)
+    if request.method == "POST":
+        limit = (
+            2_000_000
+            if request.url.path in ("/api/import", "/api/documents", "/api/movements")
+            else 16384
         )
-
-        c1, c2, c3 = st.columns(3)
-
-        c1.metric(
-            "Predicted Demand",
-            predicted
-        )
-
-        c2.metric(
-            "Expected Shortage",
-            max(0, predicted - stock)
-        )
-
-        c3.metric(
-            "Expected Excess",
-            max(0, stock - predicted)
-        )
-
-        if predicted > stock:
-
-            st.warning(
-                f"Forecast exceeds inventory by "
-                f"{predicted-stock} units."
+        try:
+            size = int(request.headers.get("content-length", "-1"))
+        except ValueError:
+            size = -1
+        if size < 0 or request.headers.get("transfer-encoding"):
+            return JSONResponse({"detail": "Known body length required."}, 411)
+        if size > limit:
+            return JSONResponse({"detail": "Payload too large."}, 413)
+        if request.headers.get("origin", str(request.base_url).rstrip("/")) != str(
+            request.base_url
+        ).rstrip("/"):
+            return JSONResponse({"detail": "Same origin required."}, 403)
+    result = await call_next(request)
+    result.headers["X-Content-Type-Options"] = "nosniff"
+    result.headers["X-Frame-Options"] = "DENY"
+    result.headers["Cache-Control"] = "no-store"
+    log.info(
+        json.dumps(
+            dict(
+                method=request.method,
+                status=result.status_code,
+                ms=round(1000 * (time.perf_counter() - start), 2),
             )
+        )
+    )
+    return result
 
-        else:
 
-            st.success(
-                "Planned stock covers forecast demand."
-            )
+def frame(name):
+    return ready()["data/" + name + ".csv"]
 
-    fig = px.line(
-        history.tail(30),
-        x="day",
-        y="demand",
-        title="Previous 30 Days Demand"
+
+def report(name):
+    return ready()["reports/" + name + ".csv"]
+
+
+def model(name):
+    return ready()["models/" + name + ".pkl"]
+
+
+def records(df):
+    return json.loads(df.to_json(orient="records", double_precision=6))
+
+
+def summary(df):
+    return dict(
+        demand=int(df.demand.sum()),
+        shortage=int(df.shortage.sum()),
+        excess=int(df.excess_stock.sum()),
+        stockout_rate=float(df.stockout.mean()),
+        store_days=len(df),
     )
 
-    st.plotly_chart(
-        fig,
-        use_container_width=True
+
+@app.get("/api/health")
+def health():
+    ready()
+    return {
+        "status": "ready",
+        "dataset": "synthetic",
+        "version": app.version,
+        "bundle": BUNDLE_ID,
+    }
+
+
+@app.get("/api/live")
+def live():
+    return {"status": "alive", "version": app.version}
+
+
+@app.get("/api/summary")
+def totals():
+    return summary(frame("processed_sales"))
+
+
+@app.get("/api/dashboard")
+def dashboard():
+    ready()
+    return Response(_dashboard_bytes(BUNDLE_ID), media_type="application/json")
+
+
+@lru_cache(maxsize=1)
+def _dashboard_bytes(bundle_id):
+    return JSONResponse(_dashboard()).body
+
+
+def _dashboard():
+    sales = frame("processed_sales")
+    p = frame("predictions")
+    r = frame("stockout_predictions")
+    deep = frame("deep_learning_predictions").merge(
+        p[["store", "day", "predicted_demand"]],
+        on=["store", "day"],
+        validate="one_to_one",
     )
+    err = p.demand - p.predicted_demand
+    from sklearn.metrics import roc_auc_score
 
-# Machine learning performance
-elif page == "ML Performance":
-
-    st.title("Machine Learning Performance")
-
-    st.subheader("Validation Results")
-
-    st.dataframe(
-        comparison.round(4),
-        use_container_width=True
-    )
-
-    fig = px.bar(
-        comparison,
-        x="Model",
-        y="MAE",
-        color="Model",
-        title="Model Comparison — Lower MAE is Better"
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    st.subheader("Final Test Results")
-
-    errors = (
-        predictions["demand"] -
-        predictions["predicted_demand"]
-    )
-
-    mae = errors.abs().mean()
-
-    rmse = np.sqrt(
-        (errors ** 2).mean()
-    )
-
-    baseline = (
-        predictions["demand"] -
-        predictions["lag_7"]
-    ).abs().mean()
-
-    improvement = (
-        1 - mae / baseline
-    ) * 100
-
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric("Test MAE", f"{mae:.3f}")
-
-    c2.metric("Test RMSE", f"{rmse:.3f}")
-
-    c3.metric(
-        "Error Reduction",
-        f"{improvement:.2f}%"
-    )
-
-    store = st.selectbox(
-        "Select Store",
-        sorted(predictions["store"].unique())
-    )
-
-    selected = predictions[
-        predictions["store"] == store
-    ].sort_values("day")
-
-    fig = px.line(
-        selected,
-        x="day",
-        y=["demand", "predicted_demand"],
-        title="Actual vs Predicted Demand"
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-# Store Segmentation
-elif page == "Store Segmentation":
-
-    st.title("Store Segmentation")
-
-    st.caption(
-        "K-Means clustering and PCA"
-    )
-
-    clusters["cluster"] = (
-        clusters["cluster"].astype(str)
-    )
-
-    fig = px.scatter(
-        clusters,
-        x="PC1",
-        y="PC2",
-        color="cluster",
-        hover_data=[
-            "store",
-            "avg_demand",
-            "shortage_rate"
-        ],
-        size="avg_demand",
-        title="Store Clusters"
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    st.dataframe(
-        clusters.round(3),
-        use_container_width=True
-    )
-
-# Anomaly Detection
-elif page == "Anomaly Detection":
-
-    st.title("Anomaly Detection")
-
-    anomalies["Status"] = np.where(
-        anomalies["anomaly"] == -1,
-        "Anomaly",
-        "Normal"
-    )
-
-    flagged = anomalies[
-        anomalies["anomaly"] == -1
-    ]
-
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric(
-        "Records Analysed",
-        len(anomalies)
-    )
-
-    c2.metric(
-        "Potential Anomalies",
-        len(flagged)
-    )
-
-    c3.metric(
-        "Anomaly Rate",
-        f"{len(flagged)/len(anomalies)*100:.2f}%"
-    )
-
-    fig = px.scatter(
-        anomalies,
-        x="stock",
-        y="demand",
-        color="Status",
-        color_discrete_map={
-            "Normal": "#10b981",
-            "Anomaly": "#ef4444"
+    return {
+        "summary": summary(sales),
+        "sales": records(sales),
+        "forecasts": records(p),
+        "risk": records(r),
+        "deep": records(deep),
+        "clusters": records(frame("store_clusters")),
+        "anomalies": records(frame("anomaly_predictions")),
+        "metrics": {
+            "mae": float(err.abs().mean()),
+            "rmse": float(np.sqrt((err**2).mean())),
+            "baseline_mae": float((p.demand - p.lag_7).abs().mean()),
+            "auc": float(roc_auc_score(r.stockout, r.stockout_probability)),
         },
-        hover_data=["store", "day"],
-        title="Unusual Inventory Patterns"
+        "reports": {
+            n: records(report(n))
+            for n in (
+                "model_comparison",
+                "classification_comparison",
+                "deep_learning_comparison",
+                "sentiment_results",
+            )
+        },
+    }
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", allow_inf_nan=False)
+
+
+class Forecast(Strict):
+    store: int = Field(ge=1, le=12)
+    promotion: bool = False
+    stock: int = Field(default=60, ge=0, le=10000)
+
+
+@app.post("/api/forecast")
+def forecast(req: Forecast):
+    h = frame("processed_sales").query("store == @req.store").sort_values("day")
+    if len(h) < 7:
+        raise HTTPException(404, "Store history unavailable")
+    day = int(h.day.max()) + 1
+    row = dict(
+        promo=int(req.promotion),
+        weekend=int(day % 7 >= 5),
+        base=float(h.base.iloc[-1]),
+        lag_1=float(h.demand.iloc[-1]),
+        lag_7=float(h.demand.iloc[-7]),
+        rolling_mean_7=float(h.demand.tail(7).mean()),
+        stock=req.stock,
+    )
+    x = pd.DataFrame([row])
+    qty = max(0, round(float(model("demand_model").predict(x[model("features")])[0])))
+    risk = float(
+        model("stockout_model").predict_proba(x[model("stockout_features")])[0, 1]
+    )
+    return {
+        "store": req.store,
+        "day": day,
+        "forecast": qty,
+        "stock": req.stock,
+        "gap": max(0, qty - req.stock),
+        "risk": round(risk, 4),
+        "inputs": row,
+    }
+
+
+class Policy(Strict):
+    store: int = Field(ge=1, le=12)
+    stock: int = Field(ge=0, le=100000)
+    lead_days: int = Field(default=2, ge=1, le=90)
+    review_days: int = Field(default=1, ge=0, le=60)
+    in_transit: int = Field(default=0, ge=0, le=100000)
+    service: float = Field(default=0.95, ge=0.5, le=0.9999)
+
+
+@app.post("/api/inventory")
+def policy(req: Policy):
+    sales = frame("processed_sales")
+    return inventory(
+        sales[sales.store == req.store], **req.model_dump(exclude={"store"})
     )
 
-    st.plotly_chart(
-        fig,
-        use_container_width=True
+
+class StoreWindow(Strict):
+    stores: list[Annotated[int, Field(ge=1, le=12)]] = Field(
+        min_length=1, max_length=12
+    )
+    days: int = Field(default=30, ge=1, le=90)
+
+
+@app.post("/api/compare")
+def compare(req: StoreWindow):
+    try:
+        return {
+            "stores": compare_stores(frame("processed_sales"), req.stores, req.days)
+        }
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+class Replay(Strict):
+    store: int = Field(ge=1, le=12)
+    days: int = Field(default=30, ge=1, le=150)
+    under: float = Field(default=30, gt=0, le=100000)
+    over: float = Field(default=10, gt=0, le=100000)
+
+
+@app.post("/api/backtest")
+def backtest(req: Replay):
+    """Compare stock policies day by day using only prior demand for each decision."""
+    history = frame("processed_sales")
+    return replay(history[history.store == req.store], req.days, req.under, req.over)
+
+
+class Review(Strict):
+    review: str = Field(min_length=1, max_length=2000)
+
+
+@app.post("/api/sentiment")
+def sentiment(req: Review):
+    clean = " ".join(re.sub(r"[^a-z0-9\s]", " ", req.review.lower()).split())
+    m = model("sentiment_model")
+    if not m.named_steps["tfidf"].transform([clean]).nnz:
+        raise HTTPException(
+            422, "No recognized training vocabulary. Try a longer English review."
+        )
+    prob = m.predict_proba([clean])[0]
+    return {
+        "label": str(m.classes_[prob.argmax()]),
+        "probabilities": dict(zip(map(str, m.classes_), map(float, prob))),
+    }
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    return JSONResponse(
+        {
+            "detail": "Check the supplied fields and their limits.",
+            "fields": [list(e["loc"]) for e in exc.errors()[:12]],
+        },
+        422,
     )
 
-    st.subheader("Flagged Records")
 
-    st.dataframe(
-        flagged,
-        use_container_width=True
+@app.get("/api/sales")
+def sales_detail(
+    store: int | None = Query(None, ge=1, le=12),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(50, ge=1, le=200),
+):
+    x = frame("processed_sales")
+    if store is not None:
+        x = x[x.store == store]
+    return dict(
+        rows=records(x.iloc[offset : offset + limit]), total=len(x), offset=offset
     )
+
+
+@app.post("/api/import")
+def preview(payload: Annotated[bytes, Body(media_type="text/csv")], request: Request):
+    if (
+        request.headers.get("content-type", "").partition(";")[0].strip().lower()
+        != "text/csv"
+    ):
+        raise HTTPException(415, "Send raw UTF-8 text/csv.")
+    try:
+        text = payload.decode("utf-8-sig")
+        if "\x00" in text:
+            raise ValueError()
+        reader = csv.reader(io.StringIO(text), strict=True)
+        head = next(reader, [])
+        if (
+            len(set(head)) != len(head)
+            or not 1 <= len(head) <= 16
+            or set(head) - set(COLUMNS + ["stockout", "shortage", "excess_stock"])
+        ):
+            raise HTTPException(
+                422, "Duplicate, empty or unknown headers. Use the example CSV."
+            )
+        body: list[list[str]] = []
+        for fields in reader:
+            if len(fields) != len(head) or len(body) >= 50000:
+                raise ValueError()
+            body.append(fields)
+    except (ValueError, csv.Error) as exc:
+        raise HTTPException(
+            422, "Check UTF-8 encoding, column count and the 50,000 row limit."
+        ) from exc
+    try:
+        df, quality = clean(pd.DataFrame(body, columns=head))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    report: list[dict[str,object]] = []
+    for sid, history in df.groupby("store"):
+        if len(report) >= 200:
+            break
+        last = history.iloc[-1]
+        row = dict(
+            store=int(sid),
+            city=str(last.city),
+            days=len(history),
+            day=int(last.day) + 1,
+            last_stock=int(last.stock),
+        )
+        if len(history) >= 7:
+            rule = inventory(history, stock=int(last.stock))
+            row.update(
+                demand_lag7=int(history.demand.iloc[-7]),
+                reorder_point=rule["reorder_point"],
+                order_quantity=rule["order_quantity"],
+            )
+        else:
+            row.update(demand_lag7=None, reorder_point=None, order_quantity=None)
+        report.append(row)
+    return dict(
+        quality=quality,
+        sha256=hashlib.sha256(payload).hexdigest(),
+        stores=report,
+        persisted=False,
+    )
+
+
+class Question(Strict):
+    question: str = Field(min_length=3, max_length=400)
+    store: int | None = Field(default=None, ge=1, le=12)
+    mode: Literal["sales", "documents", "ledger"] = "sales"
+    stock: int = Field(default=60, ge=0, le=10000)
+    promo: bool = False
+
+
+class Answer(Strict):
+    synthesis: dict | None = None
+    answer: str
+    route: str
+    trace: list[str]
+    hits: list[dict]
+    supported: bool
+    result: dict | None
+    bundle: str
+    ms: float
+
+
+workflow = build(
+    ready, lambda **x: forecast(Forecast(**x)), lambda **x: policy(Policy(**x))
+)
+
+
+@app.post("/api/ask", response_model=Answer)
+def ask(req: Question):
+    if len(req.question.strip()) < 3:
+        raise HTTPException(422, "Enter a question.")
+    ready()
+    t = time.perf_counter()
+    try:
+        state = workflow.invoke(req.model_dump(), {"recursion_limit": 6})
+    except HTTPException:
+        raise
+    except Exception as exc:
+        log.error("Question workflow unavailable (%s)", type(exc).__name__)
+        raise HTTPException(
+            503, "Evidence unavailable. Check local encoder and index."
+        ) from exc
+    return Answer(
+        answer=state["answer"],
+        synthesis=state.get("synthesis"),
+        route=state["route"],
+        trace=state["trace"],
+        hits=state.get("hits", []),
+        supported=state["supported"],
+        result=state.get("result"),
+        bundle=BUNDLE_ID,
+        ms=round((time.perf_counter() - t) * 1000, 2),
+    )
+
+
+@app.get("/")
+def home():
+    from fastapi.responses import FileResponse
+
+    return FileResponse(ROOT / "assets/index.html")
+
+
+app.mount("/assets", StaticFiles(directory=ROOT / "assets", html=True), name="site")

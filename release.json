@@ -1,0 +1,18 @@
+{
+  "data/anomaly_predictions.csv": "506a6f953da5298dc2d0e2bd4a6a9c0cf6d82afab1c3ff4b78fb31dad16b207c",
+  "data/deep_learning_predictions.csv": "113565e7c4a06f8f2b8c3671344c3937c64a8d9cc9cc60c96c7b667b1f996b9e",
+  "data/knowledge_base.json": "28998208a59dfe089cd917c880d5c9af6afb37183bf458de56a7b7c14265f8dd",
+  "data/predictions.csv": "e8839e9f319308595a047b52827ef09c851902ee50b8ce83ec5c569524da1e1b",
+  "data/processed_sales.csv": "c2185996b51d16cec711dc4de7954ed43214af5b112df1c07ee82d9c2797928d",
+  "data/stockout_predictions.csv": "f44d558b7d37201d6ae3a92cbae6d879e5e60002ed2295cea9ddefb30a2548da",
+  "data/store_clusters.csv": "15005f947a2733bd20a8fff5775c57d3290a7a44d53f936d1918fcd4f9001f84",
+  "models/demand_model.pkl": "8e00f6b5698764b8d5c6161c1cc1aa1c9b8be65c171514af167bcd0f4c1801e6",
+  "models/features.pkl": "80f203e390c5b287fe03a3644ef93a376bdf22907de28efd2bc190730d892c04",
+  "models/sentiment_model.pkl": "8ab45d624eb639e8d0777c72b2ceaa69a032f36d6811d947b286fc00d6468b48",
+  "models/stockout_features.pkl": "d115a654a62fd08b579cdccee640d16e1502d152184ca41dff7ca145152bfe6b",
+  "models/stockout_model.pkl": "9fe8653501f33b84277c113d665805cb9f18f7af0100ca2932c8a81247312612",
+  "reports/classification_comparison.csv": "56cdb3764ef527bfca0f5bd512b409394a9fe97c0b3edac788b265327cfbd355",
+  "reports/deep_learning_comparison.csv": "f398b1b634d90d23a56c365cd2c499cfb6997bad0988112f5d06b44b9d9fbaf1",
+  "reports/model_comparison.csv": "c3f6d1d424d3ad7f54d6e0b0fc0f4f7a022ea48804fe43952f371d29158fe649",
+  "reports/sentiment_results.csv": "cb78438e2c79218e3b7979bc8a7cdae6a6c3f35de061f17a0c8312194bf9ff99"
+}

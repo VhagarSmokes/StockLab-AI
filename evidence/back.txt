@@ -1,0 +1,16 @@
+test_ask (test_pipeline.Pipelines.test_ask) ... ok
+test_docs (test_pipeline.Pipelines.test_docs) ... ok
+test_import (test_pipeline.Pipelines.test_import) ... ok
+test_no_future_leakage (test_pipeline.Pipelines.test_no_future_leakage) ... ok
+test_policy (test_pipeline.Pipelines.test_policy) ... ok
+test_contracts (test_service.ServiceTests.test_contracts) ... ok
+test_unready (test_service.ServiceTests.test_unready) ... Bundle validation failed (FileNotFoundError)
+Bundle validation failed (FileNotFoundError)
+Bundle validation failed (FileNotFoundError)
+Bundle validation failed (FileNotFoundError)
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.609s
+
+OK

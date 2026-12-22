@@ -1,14 +1,12 @@
 FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-ENV PYTHONUNBUFFERED=1 MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-COPY requirements-api.txt .
-RUN python -m pip install --no-cache-dir -r requirements-api.txt
-COPY data/processed_sales.csv data/processed_sales.csv
-COPY src/train_model.py src/classification.py src/nlp.py src/
-COPY stocklab_api.py .
-RUN python src/train_model.py && python src/classification.py && printf 'exit\n' | python src/nlp.py
-RUN useradd --create-home stocklab
-USER stocklab
-EXPOSE 8000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
-CMD ["python", "-m", "uvicorn", "stocklab_api:app", "--host", "0.0.0.0", "--port", "8000"]
+COPY requirements-linux.lock .
+RUN python -m pip install --no-cache-dir -r requirements-linux.lock && useradd --create-home operator && chown operator:operator /app
+COPY . .
+COPY setup_assets.py .
+RUN python setup_assets.py
+USER operator
+EXPOSE 8001
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s CMD python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/api/health',timeout=4)"
+CMD ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001", "--no-proxy-headers"]

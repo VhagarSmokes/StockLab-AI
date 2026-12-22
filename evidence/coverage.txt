@@ -1,0 +1,19 @@
+Name               Stmts   Miss  Cover
+--------------------------------------
+app.py               237     19    92%
+build_browser.py      28     28     0%
+bundle.py             48      4    92%
+chunk_study.py        48      1    98%
+documents.py         137     36    74%
+evaluate.py           40      0   100%
+grounded.py           95     32    66%
+ledger.py             98     16    84%
+operations.py         50      5    90%
+retail.py             95     11    88%
+retrieval.py          88      2    98%
+semantic_pg.py        44     27    39%
+train.py              60      3    95%
+verify_bundle.py       8      8     0%
+workflow.py          127      7    94%
+--------------------------------------
+TOTAL               1203    199    83%

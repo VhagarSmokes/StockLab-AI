@@ -1,0 +1,30 @@
+Testing 1440
+stock All cities · Days 0–179 · 12 stores · 2,160 store-days  Demand 132,349 Unmet demand 8,859 Excess stock 14
+filtered Delhi · Days 173–179 · 3 stores · 21 store-days  Demand 1,212 Unmet demand 84 Excess stock 123 Stock
+export stores.csv 4
+forecast Day 180 · Estimated next-day demand in packets  Forecast 129 Planned 90 Gap to cover 39 Above forecast 0 Stockou
+page 2 Inventory risk 1440 Test days 150–179  Alerts 105 Missed 48 False alarms 24 Reca
+page 3 Model performance 1440 Held-out test · days 150–179  MAE 6.6723 RMSE 8.6643 MAE red
+page 4 Deep learning 1440 Test days 150–179 · CNN and RNN use seven prior demand value
+page 5 Store segments 1440 K-means · PCA projection, days 0–149 Store 1 Store 2 Store 4
+page 6 Customer feedback 1440 TF-IDF and logistic regression · handcrafted English example
+EVIDENCE FOUND
+Average promotional demand is 70.69 units. [K19, p. 1] Average normal demand is 57.62 units. [K19, p. 1] Promotional demand is 22.69% higher in this simulated dataset. [K19, p. 1]
+validate → retrieve → rerank → loca
+all ten views and invalid score passed
+PASS 1440
+Testing 375
+stock All cities · Days 0–179 · 12 stores · 2,160 store-days  Demand 132,349 Unmet demand 8,859 Excess stock 14
+filtered Delhi · Days 173–179 · 3 stores · 21 store-days  Demand 1,212 Unmet demand 84 Excess stock 123 Stock
+export stores.csv 4
+forecast Day 180 · Estimated next-day demand in packets  Forecast 129 Planned 90 Gap to cover 39 Above forecast 0 Stockou
+page 2 Inventory risk 375 Test days 150–179  Alerts 105 Missed 48 False alarms 24 Reca
+page 3 Model performance 375 Held-out test · days 150–179  MAE 6.6723 RMSE 8.6643 MAE red
+page 4 Deep learning 375 Test days 150–179 · CNN and RNN use seven prior demand value
+page 5 Store segments 375 K-means · PCA projection, days 0–149 Store 1 Store 2 Store 4
+page 6 Customer feedback 375 TF-IDF and logistic regression · handcrafted English example
+EVIDENCE FOUND
+Average promotional demand is 70.69 units. [K19, p. 1] Average normal demand is 57.62 units. [K19, p. 1] Promotional demand is 22.69% higher in this simulated dataset. [K19, p. 1]
+validate → retrieve → rerank → loca
+all ten views and invalid score passed
+PASS 375

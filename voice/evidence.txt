@@ -1,0 +1,37 @@
+StockLab 375 Forecast store 3 Store 3. Day 180 forecast 88 packets, with 60 planned and promoti
+StockLab 375 Compare stores 2 and 7 Last 30 days. Store 2 had 1527 units requested, 63 unmet and 9 st
+StockLab 375 Reorder for store 8 Store 8 with 60 on hand. Reorder point 119 units. Suggested order
+StockLab 375 Growth at store 5 Last 30 days. Store 5 had 2064 units requested, 122 unmet and 11 
+StockLab 375 Stockout frequency Across all 180 simulated days, demand was 132349 units, shortage 
+StockLab 375 Store ranking Highest shortages over 30 days. Store 11, 152 units. Store 10, 13
+StockLab 375 PASS client tools and local calculations
+StockLab 1440 PASS simulated Vapi event flow, deduplication, controls and privacy
+StockLab 1440 Forecast store 3 Store 3. Day 180 forecast 88 packets, with 60 planned and promoti
+StockLab 1440 Compare stores 2 and 7 Last 30 days. Store 2 had 1527 units requested, 63 unmet and 9 st
+StockLab 1440 Reorder for store 8 Store 8 with 60 on hand. Reorder point 119 units. Suggested order
+StockLab 1440 Growth at store 5 Last 30 days. Store 5 had 2064 units requested, 122 unmet and 11 
+StockLab 1440 Stockout frequency Across all 180 simulated days, demand was 132349 units, shortage 
+StockLab 1440 Store ranking Highest shortages over 30 days. Store 11, 152 units. Store 10, 13
+StockLab 1440 PASS client tools and local calculations
+StockLab captured 1 requests Connection failed. Check microphone permission, key restrictions, assistant settings and credits.
+StockLab PASS bundled Vapi SDK, local rejection, microphone release
+
+test_ask (test_pipeline.Pipelines.test_ask) ... ok
+test_docs (test_pipeline.Pipelines.test_docs) ... ok
+test_import (test_pipeline.Pipelines.test_import) ... ok
+test_no_future_leakage (test_pipeline.Pipelines.test_no_future_leakage) ... ok
+test_policy (test_pipeline.Pipelines.test_policy) ... ok
+test_contracts (test_service.ServiceTests.test_contracts) ... ok
+test_unready (test_service.ServiceTests.test_unready) ... Bundle validation failed (FileNotFoundError)
+Bundle validation failed (FileNotFoundError)
+Bundle validation failed (FileNotFoundError)
+Bundle validation failed (FileNotFoundError)
+ok
+test_compare (test_tools.StoreComparison.test_compare) ... ok
+test_replay (test_tools.StoreComparison.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.963s
+
+OK
+PASS 360 forecasts, maximum absolute error 4.263256414560601e-14 96 next-day scenarios, 3 review classifiers, 12 order policies

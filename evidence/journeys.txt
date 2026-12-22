@@ -1,0 +1,5 @@
+PASS retail static 1440
+PASS retail static 375
+retail /api/health loopback 30 requests, concurrency 3, successes 30 median ms 4.88 p95 ms 7.67 requests/sec 558.1
+PASS retail local 1440
+PASS retail local 375
