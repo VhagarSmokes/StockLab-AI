@@ -20,3 +20,5 @@
 !operations.py
 !semantic_pg.py
 !grounded.py
+!vendor/
+!vendor/**
