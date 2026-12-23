@@ -1,6 +1,5 @@
 # Publish StockLab
 
-The [public dashboard](https://stocklab-mg-2a7e6.fluffypaver5.chatgpt.site) runs in the browser. The Python service is separate and stays local by default.
 
 ## From a clean checkout
 
@@ -10,4 +9,4 @@ The [public dashboard](https://stocklab-mg-2a7e6.fluffypaver5.chatgpt.site) runs
 
 For Vercel, import the repository root with the Other preset. The included configuration restores assets with Python 3 and publishes `dist/`. Leave the build settings at their repository defaults.
 
-Test Policy replay and the ledger in a private window before sharing a new URL. For a voice call, use a domain-restricted public key and an assistant ID. See [voice setup](VOICE.md).
+Test Policy replay and the ledger in a private window before sharing a new URL. For a voice call, use a domain-restricted public key and an assistant ID. See [voice setup](voice.md).

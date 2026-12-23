@@ -1,18 +1,22 @@
 # StockLab AI
 
-[Open the inventory simulator](https://stocklab-mg-2a7e6.fluffypaver5.chatgpt.site)
+**[Open StockLab AI ↗](https://stocklab-ai-seven.vercel.app)** · [How it works](docs/methods.md) · [Tests](docs/testing.md)
 
-How many units should a store reorder when a missed sale costs more than holding extra stock? In **Policy replay**, raise the shortage cost and compare the two order histories. The difference is easiest to see on days when demand jumps.
+A demand forecast and ordering simulator for perishable inventory. Compare missed sales with the cost of milk left on the shelf.
 
-![Inventory policy replay](https://stocklab-mg-2a7e6.fluffypaver5.chatgpt.site/walkthrough.png)
+![StockLab AI dashboard](docs/stocklab.png)
 
-The sample covers 2,160 simulated store-days across 12 stores. On the held-out data the demand model missed by 6.67 units on average, compared with 10.73 for the baseline. These numbers describe the simulation only.
+## Forecasting demand
 
-The Python app also keeps a product ledger. Preview movements before committing them, then ask about a saved SKU or search an indexed document. The original app is in [legacy](legacy).
+The simulation covers 12 stores over 180 days (2,160 store-days). On the held-out period, using demand from the same weekday last week gave a mean absolute error of **10.73 units**. The random forest brought that down to **6.67 units**.
+
+Open **Policy replay** to test a different ordering rule. Pick a store, hold waste cost fixed and raise shortage cost. Compare the daily orders and total cost using the same demand history.
+
+For a small, checkable example, preview [movements.csv](assets/movements.csv) in **Product ledger**. Delhi-1 ends with three units of milk. It filled 55 of 60 units requested, a 91.67% fill rate.
 
 ## Run locally
 
-Use a Python 3.12 virtual environment. From the repository root, run
+From a Python 3.12 virtual environment, run
 
 ```sh
 python setup_assets.py
@@ -20,8 +24,6 @@ python -m pip install -r requirements.txt
 python -m uvicorn app:app --port 8001
 ```
 
-The setup script verifies a [versioned asset pack](https://stocklab-mg-2a7e6.fluffypaver5.chatgpt.site/assets-20fc18e765.zip) with SHA-256. For an offline install, pass the downloaded ZIP path to the script.
+Open http://127.0.0.1:8001.
 
-Open http://127.0.0.1:8001. The public demo runs in the browser. The local service is for workflows that need a backend. Vapi calls are optional.
-
-[Implementation notes](ENGINEERING.md) · [Checks](VALIDATION.md) · [Voice setup](VOICE.md) · [Deployment](DEPLOY.md)
+[Voice setup](docs/voice.md) · [Deployment](docs/deployment.md)

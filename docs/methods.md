@@ -1,8 +1,6 @@
-# StockLab AI · Technical field guide
+# Demand forecasting and inventory
 
-[Installation](README.md) · [Tests](VALIDATION.md) · [Voice](VOICE.md) · [Interview questions](RELEASE.md)
-
-## Demonstrate the retail workflow
+## Order policy
 
 A planner can compare last week's demand with an order that penalizes lost sales more than waste. Choose **Policy replay**, select a store, set both unit costs and inspect the daily decisions. The policy uses the previous 30 days at each decision. Demand, shortage, waste and cost assumptions belong to a single simulated product.
 
@@ -75,16 +73,9 @@ The diagram shows selected fields. Revisions are logical links by source ID and 
 
 Use **Ask StockLab → Manage indexed documents**. Select a store first to scope a trusted document. POST /api/documents?name=returns&ext=txt accepts raw application/octet-stream. Specify store=3 for scoped evidence and replace=true to replace an existing ID. GET /api/documents lists active sources. GET /api/documents/history lists up to 100 recent revision events. POST /api/documents/remove takes the name and exact current version in the query. Removal retains the ID, hash, event, count and timestamp. PDF, DOCX, UTF-8 text and CSV are supported. Scans need text extraction first. Back up source documents separately.
 
-[Evaluation](evidence/retrieval.json) uses 17 author-labelled questions against 21 short text entries. Reciprocal rank at three was 0.912 for lexical search, 0.971 for dense, 0.961 for fusion and 1.000 after query expansion and reranking. Reranking uses the top 12 candidates, combining cosine, scaled reciprocal ranks and query-term coverage. All 17 expected sources and fact strings appeared. All selected quotes matched the retrieved source, page and digest. These are narrow checks. A quote can match exactly while missing the user's intent. Seven routing fixtures matched, including two clarification cases. Six unsupported questions were declined. No live LLM was used for these numbers.
+[Evaluation](results/retrieval.json) uses 17 author-labelled questions against 21 short text entries. Reciprocal rank at three was 0.912 for lexical search, 0.971 for dense, 0.961 for fusion and 1.000 after query expansion and reranking. Reranking uses the top 12 candidates, combining cosine, scaled reciprocal ranks and query-term coverage. All 17 expected sources and fact strings appeared. All selected quotes matched the retrieved source, page and digest. These are narrow checks. A quote can match exactly while missing the user's intent. Seven routing fixtures matched, including two clarification cases. Six unsupported questions were declined. No live LLM was used for these numbers.
 
-The [chunking experiment](evidence/chunks.json) concatenated those entries into one synthetic report. Full supporting passages appeared among the first three results for 13 fixed-window queries, 16 overlapping, 17 recursive and 17 adjacent-semantic. Paragraph boundaries in this fixture favor recursive splitting. Arbitrary uploads use bounded 95-word windows with 15-word overlap to tolerate PDF line breaks. Run python chunk_study.py to compare the alternatives.
-
-## Interview notes
-
-- **Why this design?** Pandas supports validated daily transforms. FastAPI supplies a narrow typed contract. LangGraph records the decision between clarification, read-only computations and search. Ordinary Python owns the numbers.
-- **Why a forest?** A lag-seven baseline and expanding time splits test whether it captures more than seasonality. Final demand MAE was 6.6723 versus 10.7333 units. Stockout ROC AUC was 0.8809. Inspect the confusion matrix before setting an alert threshold.
-- **What fails at scale?** Local scans, synchronous embedding and the single SQLite writer cap throughput. Queue ingestion, pool a managed database and measure recall before introducing approximate search. Caching the immutable model saves startup work. Avoid shared caches for private questions.
-- **Resume line.** Built a demand and stockout pipeline over 2,160 simulated store-days, verified 360 browser forecasts against Python and benchmarked four retrieval strategies with cited evidence.
+The [chunking experiment](results/chunks.json) concatenated those entries into one synthetic report. Full supporting passages appeared among the first three results for 13 fixed-window queries, 16 overlapping, 17 recursive and 17 adjacent-semantic. Paragraph boundaries in this fixture favor recursive splitting. Arbitrary uploads use bounded 95-word windows with 15-word overlap to tolerate PDF line breaks. Run python chunk_study.py to compare the alternatives.
 
 ## Optional search infrastructure
 
